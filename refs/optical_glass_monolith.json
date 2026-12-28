@@ -1,0 +1,35 @@
+{
+  "id": "optical_glass_monolith",
+  "title": "Optical Glass Monolith, Physical Refraction & Dispersion Feel",
+  "version": "1.0.0",
+  "category": "optical_material",
+  "three_version": "0.160.0",
+  "use_when": "User wants crystal/glass product cards, transparent monoliths, lenses, prisms, frosted acrylic UI panels in 3D, or luxury refractive hero objects.",
+  "params": {
+    "ior": "Index of refraction (1.45 acrylic, 1.52 optical glass, 2.0 crystal)",
+    "transmission": "0.85 to 0.98 physical light transmission",
+    "thickness": "0.35 to 1.6 internal refraction volume thickness",
+    "roughness": "0.02 clear optical glass to 0.24 frosted glass",
+    "attenuation_color": "Subtle inner volume tint (e.g. '#dcf7ad' or '#bfe8ff')",
+    "attenuation_distance": "1.2 to 4.5 meters",
+    "bevel_radius": "0.04 to 0.14 using RoundedBoxGeometry",
+    "uQuality": "0 low (standard alpha glass fallback) | 1 medium (512 transmission) | 2 high (1024 transmission)"
+  },
+  "core_techniques": [
+    "RoundedBoxGeometry (segments >= 4) catches crisp specular rim highlights along beveled glass edges instead of dead razor corners.",
+    "MeshPhysicalMaterial with transmission, ior, thickness, clearcoat: 1.0, and attenuationColor/Distance paired with RoomEnvironment + PMREMGenerator.",
+    "Background contrast planes or subtle emissive light strips placed behind the glass reveal real refraction distortion clearly.",
+    "Low-quality mobile fallback gracefully swaps expensive multi-pass transmission for transparent specular clearcoat when uQuality === 0.",
+    "Disposes PMREMGenerator, environment renderTarget, and geometries cleanly on unmount."
+  ],
+  "core_snippets": {
+    "glass_material": "const glassMat = new THREE.MeshPhysicalMaterial({ color: '#ffffff', metalness: 0.0, roughness: 0.04, transmission: 0.94, thickness: 0.85, ior: 1.52, clearcoat: 1.0, clearcoatRoughness: 0.03, attenuationColor: new THREE.Color('#c3f073'), attenuationDistance: 2.6, envMapIntensity: 1.4 });",
+    "env_setup": "const pmrem = new THREE.PMREMGenerator(renderer); const envRT = pmrem.fromScene(new RoomEnvironment(), 0.04); scene.environment = envRT.texture;",
+    "bevel_monolith": "const geo = new RoundedBoxGeometry(1.4, 2.2, 0.36, 5, 0.09); const monolith = new THREE.Mesh(geo, glassMat);"
+  },
+  "anti_clone_rules": [
+    "Never leave a glass object in an empty flat black void — refractive glass needs background shapes or light bars behind it to visually read as glass.",
+    "Vary silhouette (prism, lens, capsule, layered cards, beveled monolith) and attenuation tint to fit the brand/subject.",
+    "Keep transmission meshes to 1-3 hero objects on mobile so frame rates stay smooth."
+  ]
+}

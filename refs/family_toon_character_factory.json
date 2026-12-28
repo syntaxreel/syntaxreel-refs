@@ -1,0 +1,49 @@
+{
+  "id": "family_toon_character_factory",
+  "title": "Parametric Toon Character Factory, 2-Bone IK & Living Room Staging",
+  "version": "2.0.0",
+  "category": "character_toon_ik",
+  "three_version": "0.160.0",
+  "verified_from": "syntaxreel_ref_family_toon_v2.html",
+  "use_when": "User wants stylized 3D toon/anime characters, family/story casts, talking/waving/walking humanoids, or South Asian attire (sari, kurta, skirt) generated parametrically from compact JSON instead of raw 2D Bezier anatomy.",
+  "params": {
+    "cast_schema": {
+      "h": "Total height in meters (e.g., 1.02 kid to 1.72 adult)",
+      "w": "Torso/limb width multiplier (0.8 to 1.32)",
+      "kid": "1 for larger head ratio (0.168) and shorter legs (0.40)",
+      "old": "1 for narrower eyes, crow's feet, softer brows",
+      "fat": "Head width multiplier (default 1.0)",
+      "act": "'walk' | 'read' | 'wave' | 'tea' | 'knit'",
+      "z": "Depth lane offset for walking characters so they never clip static cast",
+      "style": "'bald' | 'short' | 'part' | 'long' | 'bun' | 'pony'",
+      "sari": "1 adds 3-band curved tube drape over shoulder and back",
+      "sleeve": "1 for full sleeve, 0 for half sleeve",
+      "glass": "1 for spectacles + temples",
+      "stache": "Hex color for curved mustache",
+      "bindi": "1 for forehead bindi",
+      "ear": "1 for earrings + brighter eyelashes/blush",
+      "cane": "1 for walking cane tracked by right-hand IK"
+    },
+    "lighting_moods": ["day", "evening"],
+    "quality_levels": [512, 1024, 2048]
+  },
+  "core_techniques": [
+    "Single parametric person(c, x) factory spawns distinct cast members from compact JSON (~20 tokens per character).",
+    "5-step DataTexture toon gradientMap with cool lavender shadow [168,150,188] + unified BackSide ink outline (#3a2436) including head silhouette.",
+    "Hierarchical THREE.Group pivot joints (hip -> knee, shoulder -> elbow) so limbs animate cleanly without geometry stretching.",
+    "Standing-foot ground pinning via p.position.y = reach - o.leg using exact upper (0.48) + lower (0.52) thigh/shin cosine projection.",
+    "Guarded 2-bone analytical IK solver reachTo(m, T, s) with lower/upper distance clamping and zero-length pole-vector guard to prevent NaN twists.",
+    "Curved 512x512 CanvasTexture face mesh projected slightly proud of parametric head (r * 0.012) with live blink timer.",
+    "Shared SphereGeometry and half-sphere shoe geometry to eliminate orphaned GPU allocations, plus window.__syntaxReelDispose() cleanup hook."
+  ],
+  "core_snippets": {
+    "toon_ramp": "const ramp = new THREE.DataTexture(new Uint8Array([168,150,188,255, 176,158,194,255, 255,250,246,255, 255,252,248,255, 255,252,248,255]), 5, 1); ramp.needsUpdate = true;",
+    "ik_guard": "const D = max(abs(L1 - L2) + 0.001, min(d.length(), L1 + L2 - 0.001)); const k = max(-1, min(1, (L1*L1 + D*D - L2*L2) / (2*L1*D))); pole.addScaledVector(n, -pole.dot(n)); if (pole.lengthSq() < 1e-6) pole.set(0, 0, -1).addScaledVector(n, -n.z); pole.normalize();",
+    "foot_pin": "reach = max(reach, o.leg * (0.48 * cos(h) + 0.52 * cos(h + b))); o.p.position.set(x, reach - o.leg, z);"
+  },
+  "anti_clone_rules": [
+    "Never reuse the exact 6-character family cast or identical room layout when the user asks for a different story, profession, or setting.",
+    "Keep the parametric factory, toon ramp, BackSide ink outline, pivot joints, and guarded 2-bone IK math, while customizing proportions, attire, props, camera framing, and environment to fit the prompt.",
+    "Never draw complex human limb joints with blind raw 2D Bezier coordinates; use this 3D parametric factory or rigged GLB."
+  ]
+}

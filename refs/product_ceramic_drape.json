@@ -1,0 +1,116 @@
+{
+  "id": "product_ceramic_drape",
+  "version": "1.0.0",
+  "title": "Studio Product, Zero-Clipping Cloth Drape & GLSL Steam",
+  "category": "product_lookdev",
+  "tags": [
+    "product",
+    "ceramic",
+    "glass",
+    "tabletop",
+    "cloth",
+    "wind",
+    "steam",
+    "smoke",
+    "zero-clipping",
+    "lathe",
+    "room-environment",
+    "studio-lighting"
+  ],
+  "engine": {
+    "layer_kind": "three_js",
+    "three_version": "0.160.0",
+    "module_note": "Reference demo uses ES module RoomEnvironment; inside SyntaxReel Studio inline three_js (UMD), use THREE.PMREMGenerator or a procedural canvas softbox environment map and call dispose() on unmount.",
+    "color_space": "SRGBColorSpace",
+    "tone_mapping": "ACESFilmicToneMapping",
+    "exposure": 1.05,
+    "shadow_map": "PCFSoftShadowMap"
+  },
+  "technique_dna": {
+    "description": "Reusable math and look-dev techniques AI can combine with any topic (perfume bottle, gadget reveal, candle, bowl, tech pedestal, draped flag, hot food, incense).",
+    "reusable_for": [
+      "Product showcase on beveled table/pedestal",
+      "Any cloth, ribbon, banner, or curtain draping over a hard edge with wind",
+      "Lathe-turned organic containers (bottles, vases, cups, bowls, lamps)",
+      "Soft rising steam, smoke, mist, incense, or vapor wisps via GLSL FBM"
+    ]
+  },
+  "anti_clone_rules": {
+    "must_never_do": [
+      "Never output a coffee cup, saucer, and linen table when the user asked for a different product or topic.",
+      "Never merely swap colors/moods on the exact same coffee silhouette.",
+      "Never hardcode magic numbers like 0.020 for resting height; always compute from geometry boundingBox."
+    ],
+    "how_to_adapt": [
+      "Inherit the bevel-clearance drape math (DRAPE_R = BEVEL + CLEARANCE) for any edge-hugging cloth.",
+      "Inherit the LatheGeometry + MeshPhysicalMaterial clearcoat contrast for any glossy product.",
+      "Inherit the 4-plane AdditiveBlending + vViewFade FBM shader for any volumetric-looking steam/mist.",
+      "Rebuild the hero silhouette, proportions, and secondary props fresh for the user's actual topic."
+    ]
+  },
+  "craft_rules": {
+    "zero_clipping_math": [
+      "Snap top table/surface flat face to exact y = 0.000 using -geo.boundingBox.max.y.",
+      "Set drape arc radius DRAPE_R = BEVEL + CLEARANCE (e.g. 0.035 + 0.008 = 0.043) so cloth clears the bevel without clipping.",
+      "Snap resting props using parentTopY - propGeo.boundingBox.min.y.",
+      "For hanging cloth wind, store clothBase + clothHangWeight (0 on table, 1 at hem) and enforce gust >= 0 so vertices ONLY sway outward away from the solid edge.",
+      "On cloth material, set side: THREE.DoubleSide, shadowSide: THREE.FrontSide, polygonOffset: true (factor: -1, units: -1) to eliminate Z-fighting and shadow acne.",
+      "Size inner liquid discs slightly smaller than the inner lathe wall (e.g. 0.357 vs inner radius 0.365) so liquid never bleeds through the rim."
+    ],
+    "material_physics": [
+      "Glazed ceramic/glossy hero: MeshPhysicalMaterial (roughness: 0.14, clearcoat: 0.85, clearcoatRoughness: 0.12, envMapIntensity: 1.1).",
+      "Dark liquid/glass top: MeshPhysicalMaterial (roughness: 0.08, clearcoat: 1.0, clearcoatRoughness: 0.05).",
+      "Matte woven cloth: CanvasTexture linen weave (roughness: 0.90, metalness: 0.0) for strong roughness contrast.",
+      "Wood/stone table: roughness: 0.38, metalness: 0.04, castShadow: true, receiveShadow: true."
+    ],
+    "steam_glsl_rules": [
+      "Use 4 crossed vertical planes (0, 45, 90, 135 deg) with AdditiveBlending and depthWrite: false.",
+      "Fade grazing-angle planes via vViewFade = smoothstep(0.12, 0.65, abs(dot(vNorm, vDir))) so flat card edges never show.",
+      "Branch FBM octaves strictly on uQuality (0 -> 2, 1 -> 4, 2 -> 5).",
+      "All vertex sway and fragment scrolling derive strictly from deterministic uTime and uWind (never Math.random())."
+    ],
+    "perf_and_cleanup": [
+      "Skip cloth vertex normal recomputation when wind <= 0.01 (dirty/idle guard for mobile 60 FPS).",
+      "Scale pixelRatio and shadow map size on uQuality: Q0 (1.0, 512), Q1 (<=1.5, 1024), Q2 (<=2.0, 2048).",
+      "Call geometry.dispose(), material.dispose(), texture.dispose(), pmrem.dispose() and shadow.map.dispose() when unmounting layer."
+    ]
+  },
+  "params": [
+    {
+      "id": "mood",
+      "type": "select",
+      "default": "golden",
+      "options": [
+        "golden",
+        "cyber",
+        "cafe"
+      ],
+      "label": "Lighting Mood"
+    },
+    {
+      "id": "wind",
+      "type": "range",
+      "min": 0.0,
+      "max": 2.0,
+      "step": 0.1,
+      "default": 1.0,
+      "label": "Wind & Steam"
+    },
+    {
+      "id": "uQuality",
+      "type": "select",
+      "default": 1,
+      "options": [
+        0,
+        1,
+        2
+      ],
+      "label": "Render Quality"
+    }
+  ],
+  "core_snippets": {
+    "bevel_clearance_cloth": "const DRAPE_R = BEVEL + CLEARANCE;\nconst ARC_LEN = DRAPE_R * (Math.PI * 0.5);\n// In vertex loop when x < DROP_START_X:\nif (dist <= ARC_LEN) {\n  const a = dist / DRAPE_R;\n  x = DROP_START_X - Math.sin(a) * DRAPE_R;\n  y = CLOTH_TOP_Y - (1.0 - Math.cos(a)) * DRAPE_R;\n} else {\n  const extra = dist - ARC_LEN;\n  weight = Math.min(extra / MAX_HANG, 1.0);\n  x = DROP_START_X - DRAPE_R;\n  y = CLOTH_TOP_Y - DRAPE_R - extra;\n}",
+    "outward_only_wind": "if (wind <= 0.01) return; // mobile idle guard\nconst bend = w * w;\nconst gust = Math.max(0.0, 0.55 + 0.45 * Math.sin(t * 2.6 + bz * 2.8 - w * 2.2) + Math.sin(t * 4.4 - bz * 4.5 + w * 1.5) * 0.35);\nconst swayX = gust * 0.09 * wind * bend;\npos.setXYZ(i, bx - swayX, by + swayX * 0.25, bz + Math.sin(t * 2.0 + bz * 3.0) * 0.018 * wind * bend);\npos.needsUpdate = true;\nclothGeo.computeVertexNormals();",
+    "steam_view_fade": "vec3 vNorm = normalize(normalMatrix * normal);\nvec3 vDir = normalize(-mvPos.xyz);\nvViewFade = smoothstep(0.12, 0.65, abs(dot(vNorm, vDir)));"
+  }
+}

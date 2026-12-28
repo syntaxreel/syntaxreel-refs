@@ -1,0 +1,104 @@
+{
+  "id": "living_3d_tree_precision",
+  "version": "1.0.0",
+  "title": "Da Vinci Organic Branching Tree, Dome-Normal Foliage & Terrain Grounding",
+  "category": "organic_nature",
+  "tags": [
+    "tree",
+    "nature",
+    "forest",
+    "organic",
+    "branching",
+    "foliage",
+    "leaves",
+    "grass",
+    "rocks",
+    "wind",
+    "terrain",
+    "zero-floating",
+    "instancedmesh",
+    "da-vinci"
+  ],
+  "engine": {
+    "layer_kind": "three_js",
+    "three_version": "0.160.0",
+    "color_space": "SRGBColorSpace",
+    "tone_mapping": "ACESFilmicToneMapping",
+    "exposure": 1.08,
+    "shadow_map": "PCFSoftShadowMap"
+  },
+  "technique_dna": {
+    "description": "Reusable organic branching, seamless merged tubes, radial dome-normal foliage, stratified rock noise, and clustered grass physics.",
+    "reusable_for": [
+      "Any tree, bonsai, sakura, jungle canopy, or flowering bush",
+      "Organic branching structures (coral, lightning, antlers, veins, neurons, roots)",
+      "Grounded outdoor scenes using a unified getTerrainHeight(x, z)",
+      "Wind-swaying grass, ferns, crops, or hair/feather cards via onBeforeCompile"
+    ]
+  },
+  "anti_clone_rules": {
+    "must_never_do": [
+      "Never clone this exact round mound plinth and oak silhouette when the user asks for a different species, biome, or organic structure.",
+      "Never use Math.random(); always use seeded Mulberry32 PRNG.",
+      "Never attach child branches abruptly outside the parent surface (causes visible cut-tube seams)."
+    ],
+    "how_to_adapt": [
+      "Change primaryHeights, horizSpread, vertLift, leaf sprite shape, and palette to build completely different species or biomes.",
+      "Always keep C1-continuous branch attachment, 0.707x Da Vinci radius decay, 137.5077deg golden angle, and closed tips.",
+      "Keep unified getTerrainHeight(x, z) so trunks, roots, rocks, and grass never float."
+    ]
+  },
+  "craft_rules": {
+    "branching_and_seams": [
+      "Start child branches embedded at -0.45 * parentRadiusAtAttach along parentTan and follow parentTan for first 15% (C1-continuous).",
+      "Clamp child radius <= min(parentRadiusAtAttach * 0.707, 0.72 * parentRadiusAtAttach).",
+      "Add collarFlare (0.12-0.14) near t < 0.16, buttress flare on lower trunk, and closeTip: true on every branch.",
+      "Merge static wood/root geometries via mergeBufferGeos() into 1 single draw call."
+    ],
+    "foliage_and_wind": [
+      "Use 3 crossed curved cards per cluster and override vertex normals radially outward (Spherical Dome Normals) for soft wrap lighting.",
+      "Use alphaTest: 0.40, side: THREE.DoubleSide, height+depth Fake AO instance colors.",
+      "Animate wind via leafMat.onBeforeCompile with height factor hFac and high-frequency flutter from deterministic uTime/uWind.",
+      "Scale InstancedMesh count on uQuality: Q0=900 (set castShadow=false on low-end mobile), Q1=1500, Q2=2200."
+    ],
+    "grounding_rocks_grass": [
+      "Single getTerrainHeight(x, z) returning y = 0.000 at center; embed roots below surface and rocks at +radius * 0.26.",
+      "70-20-10 rock hierarchy (1 hero, 3 medium, 7 pebbles) with multi-octave trig stratified noise + mossy CanvasTexture.",
+      "Cluster 6-blade arched tapered grass tufts organically around roots and rocks with root-to-tip vertex color gradient.",
+      "Boot ES module scenes with readyState check (never bare window.onload inside type=module)."
+    ]
+  },
+  "params": [
+    {
+      "id": "mood",
+      "type": "select",
+      "default": "morning",
+      "options": [
+        "morning",
+        "mist",
+        "sunset"
+      ],
+      "label": "Lighting Mood"
+    },
+    {
+      "id": "uWind",
+      "type": "range",
+      "min": 0.0,
+      "max": 2.5,
+      "step": 0.1,
+      "default": 1.0,
+      "label": "Wind Speed"
+    },
+    {
+      "id": "uQuality",
+      "type": "select",
+      "default": 1,
+      "options": [
+        0,
+        1,
+        2
+      ],
+      "label": "Render Quality"
+    }
+  ]
+}

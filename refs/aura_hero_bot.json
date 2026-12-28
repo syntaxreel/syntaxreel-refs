@@ -1,0 +1,33 @@
+{
+  "id": "aura_hero_bot",
+  "title": "Hard-Surface Ceramic Hero Bot & Live OLED Face CanvasTexture",
+  "version": "1.0.0",
+  "category": "hard_surface_character",
+  "three_version": "0.160.0",
+  "use_when": "User wants a sleek sci-fi/cute mascot robot, AI assistant avatar, hard-surface ceramic/metal product character, or animated OLED screen face.",
+  "params": {
+    "shell_color": "Primary matte/satin ceramic chassis color (e.g. '#e8edf2' or '#171d24')",
+    "accent_color": "Joint rings and emissive LED accent (e.g. '#a3e635')",
+    "screen_bg": "Dark OLED visor background (e.g. '#090b0e')",
+    "expression": "'idle' | 'happy' | 'blink' | 'think' | 'talk' | 'alert'",
+    "hover_amp": "Gentle idle levitation amplitude (0.04 to 0.12)",
+    "uQuality": "0 low (512 shadow) | 1 medium (1024) | 2 high (2048)"
+  },
+  "core_techniques": [
+    "All outer plates use RoundedBoxGeometry / LatheGeometry with subtle bevel seams so rim lights carve sleek industrial silhouettes.",
+    "Contrast matte/satin ceramic shells (MeshPhysicalMaterial clearcoat: 0.75, roughness: 0.22) against dark anodized inner joints (metalness: 0.85, roughness: 0.35).",
+    "Curved dark glass visor houses a live 512x256 CanvasTexture OLED screen updating eyes, blink, audio waveform, or status glyphs without swapping geometries.",
+    "Hierarchical THREE.Group rig (root -> body -> headPivot, leftArmPivot, rightArmPivot) enables natural head tilt, look-at, waving, and floating bob.",
+    "Zero-alloc runtime loop: redraws CanvasTexture only when expression/mouth/blink state changes."
+  ],
+  "core_snippets": {
+    "ceramic_shell": "const shellMat = new THREE.MeshPhysicalMaterial({ color: '#e8edf2', metalness: 0.05, roughness: 0.24, clearcoat: 0.8, clearcoatRoughness: 0.14 });",
+    "oled_draw": "function drawOled(ctx, tex, mood, blink, pulse) { ctx.fillStyle = '#090b0e'; ctx.fillRect(0, 0, 512, 256); ctx.fillStyle = '#a3e635'; const eh = blink ? 8 : mood === 'happy' ? 36 : 48; for (const sx of [-92, 92]) { ctx.beginPath(); ctx.roundRect(256 + sx - 38, 128 - eh / 2, 76, eh, 18); ctx.fill(); } if (mood === 'talk') { ctx.fillRect(216, 184, 80, 10 + pulse * 14); } tex.needsUpdate = true; }",
+    "idle_motion": "bot.position.y = baseY + Math.sin(t * 2.1) * 0.06; headPivot.rotation.set(Math.sin(t * 1.1) * 0.05, Math.sin(t * 0.7) * 0.16, Math.sin(t * 0.9) * 0.04);"
+  },
+  "anti_clone_rules": [
+    "Do not clone the exact boxy head ratio or neon lime visor color unless the user asks for SyntaxReel branding.",
+    "Keep the ceramic-vs-anodized material contrast, rounded bevel seams, pivot hierarchy, and live OLED CanvasTexture architecture.",
+    "Adapt silhouette (wheeled courier, floating drone, bipedal mascot, desktop companion) to match the prompt."
+  ]
+}
