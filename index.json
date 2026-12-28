@@ -1,0 +1,122 @@
+{
+  "repo": "syntaxreel-refs",
+  "version": "2.0.0",
+  "updated_at": "2026-12-28",
+  "schema_note": "All 6 core modular 3D references verified and locked. Keep each ref concise (technique DNA + core snippets + anti-clone rules) so AI uses minimal tokens.",
+  "recipes": {
+    "lighting_rigs": "recipes/lighting_rigs.json",
+    "camera_moves": "recipes/camera_moves.json",
+    "palettes": "recipes/palettes.json"
+  },
+  "refs": [
+    {
+      "id": "product_ceramic_drape",
+      "title": "Studio Product, Zero-Clipping Cloth Drape & GLSL Steam",
+      "category": "product_lookdev",
+      "path": "refs/product_ceramic_drape.json",
+      "tags": [
+        "product",
+        "ceramic",
+        "glass",
+        "cloth",
+        "wind",
+        "steam",
+        "smoke",
+        "zero-clipping",
+        "lathe"
+      ],
+      "use_when": "User wants a tabletop product showcase, glazed ceramic/glass hero, cloth draping over a beveled edge with wind, or soft rising steam/mist."
+    },
+    {
+      "id": "living_3d_tree_precision",
+      "title": "Da Vinci Organic Branching Tree, Dome-Normal Foliage & Terrain Grounding",
+      "category": "organic_nature",
+      "path": "refs/living_3d_tree_precision.json",
+      "tags": [
+        "tree",
+        "nature",
+        "forest",
+        "organic",
+        "branching",
+        "foliage",
+        "grass",
+        "rocks",
+        "wind",
+        "zero-floating"
+      ],
+      "use_when": "User wants any tree, plant, forest, organic branching structure (coral, veins, roots), grounded terrain, rocks, or wind-swaying grass."
+    },
+    {
+      "id": "family_toon_character_factory",
+      "title": "Parametric Toon Character Factory, 2-Bone IK & Living Room Staging",
+      "category": "character_toon_ik",
+      "path": "refs/family_toon_character_factory.json",
+      "tags": [
+        "character",
+        "family",
+        "toon",
+        "anime",
+        "ik",
+        "walk",
+        "wave",
+        "sari",
+        "parametric",
+        "story"
+      ],
+      "use_when": "User wants stylized 3D toon/anime characters, family/story casts, talking/waving/walking humanoids, or custom attire generated parametrically from compact JSON."
+    },
+    {
+      "id": "liquid_water_glsl",
+      "title": "River & Lake GLSL Water, Shoreline Foam & Ferrofluid Mercury",
+      "category": "fluid_shader",
+      "path": "refs/liquid_water_glsl.json",
+      "tags": [
+        "water",
+        "river",
+        "lake",
+        "ocean",
+        "foam",
+        "glsl",
+        "ferrofluid",
+        "mercury",
+        "liquid"
+      ],
+      "use_when": "User wants animated water (rivers, lakes, ponds, ocean ripples), shoreline foam, or liquid metal/ferrofluid hero visuals."
+    },
+    {
+      "id": "optical_glass_monolith",
+      "title": "Optical Glass Monolith, Physical Refraction & Dispersion Feel",
+      "category": "optical_material",
+      "path": "refs/optical_glass_monolith.json",
+      "tags": [
+        "glass",
+        "crystal",
+        "lens",
+        "refraction",
+        "prism",
+        "acrylic",
+        "monolith",
+        "transmission"
+      ],
+      "use_when": "User wants crystal/glass cards, transparent monoliths, lenses, prisms, frosted 3D panels, or luxury refractive hero objects."
+    },
+    {
+      "id": "aura_hero_bot",
+      "title": "Hard-Surface Ceramic Hero Bot & Live OLED Face CanvasTexture",
+      "category": "hard_surface_character",
+      "path": "refs/aura_hero_bot.json",
+      "tags": [
+        "robot",
+        "bot",
+        "mascot",
+        "ai",
+        "ceramic",
+        "oled",
+        "screen",
+        "hard-surface",
+        "avatar"
+      ],
+      "use_when": "User wants a sleek sci-fi/cute mascot robot, AI assistant avatar, hard-surface ceramic/metal product character, or animated OLED screen face."
+    }
+  ]
+}
