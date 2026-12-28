@@ -1,0 +1,32 @@
+{
+  "version": "1.0.0",
+  "palettes": {
+    "syntaxreel_signature": {
+      "carbon": [
+        "#090B0E",
+        "#101419",
+        "#171D24",
+        "#212933",
+        "#2D3745"
+      ],
+      "neon_lime": [
+        "#A3E635",
+        "#84C024",
+        "#C3F073",
+        "#DCF7AD"
+      ],
+      "neutral": [
+        "#F8FAFC",
+        "#E2E8EA",
+        "#C2C8CE",
+        "#939AA2"
+      ]
+    },
+    "studio_warm_ceramic": {
+      "ceramic": "#F4F3EF",
+      "linen": "#E8E6E1",
+      "oak_table": "#A49485",
+      "espresso": "#201007"
+    }
+  }
+}

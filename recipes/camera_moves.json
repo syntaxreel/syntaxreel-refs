@@ -1,0 +1,27 @@
+{
+  "version": "1.0.0",
+  "presets": {
+    "product_hero_35": {
+      "label": "Product Hero 35mm",
+      "fov": 35,
+      "start_pos": [
+        0.55,
+        1.15,
+        3.65
+      ],
+      "target": [
+        0.0,
+        0.34,
+        0.0
+      ],
+      "min_dist": 2.0,
+      "max_dist": 6.5,
+      "note": "Flattering 35deg FOV eliminates wide-angle distortion on hero products."
+    },
+    "slow_push_in": {
+      "label": "Slow Push In",
+      "fov": 35,
+      "motion": "lerp(dist, dist * 0.86, easeOutCubic(prog))"
+    }
+  }
+}
